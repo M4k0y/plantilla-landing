@@ -1,0 +1,13 @@
+{
+  "name": "plantilla-landing",
+  "version": "0.1.0",
+  "description": "Genera la landing de un negocio local (un solo index.html, accesible y sin JavaScript) a partir de un negocio.json. Sin dependencias.",
+  "type": "module",
+  "bin": { "plantilla-landing": "bin/plantilla-landing.js" },
+  "files": ["bin", "src"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/M4k0y/plantilla-landing.git" },
+  "license": "MIT",
+  "keywords": ["landing", "negocio-local", "html", "schema.org", "cli", "español"]
+}
