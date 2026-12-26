@@ -1,60 +1,48 @@
 # plantilla-landing
 
-Convierte un `negocio.json` en la landing de un negocio local: un solo `index.html` responsive, accesible, sin JavaScript y con datos para buscadores (schema.org `LocalBusiness`). Sin dependencias, Node 18 o superior.
+Turns a small JSON file into a landing page for a local business: one responsive, accessible `index.html` with no JavaScript and schema.org `LocalBusiness` data. No dependencies. Node 18 or later.
 
-![Landing generada con la demo ficticia «Bruma»](captura.jpg)
+*Field names and command output are in Spanish.*
 
-## En 30 segundos
+![Landing page generated from the fictional demo business "Bruma"](captura.jpg)
+
+## Use it
 
 ```bash
 npx github:M4k0y/plantilla-landing --ejemplo > negocio.json
 npx github:M4k0y/plantilla-landing negocio.json
 ```
 
-Edita `negocio.json` con los datos del negocio, vuelve a ejecutar el segundo comando y abre `landing/index.html`. Para publicarla basta con subir esa carpeta a cualquier alojamiento estático (GitHub Pages, Netlify, el servidor del cliente…).
+Edit `negocio.json`, run the second command again and open `landing/index.html`. Any static host can serve that folder.
 
-Ejemplo de salida:
+## Fields
 
-```
-! sin «direccion»: no saldrá en el pie ni en los datos para buscadores
-! sin enlace de «resenas» (por ejemplo, el de reseñas de Google)
-✓ landing/index.html (ábrelo en el navegador)
-```
+Only `nombre` (name) is required. Missing data is never invented: the section is left out and you get a warning.
 
-## Campos de `negocio.json`
-
-Solo `nombre` es obligatorio. Lo que falta no se inventa: la sección no aparece y sale un aviso (`!`).
-
-| Campo | Qué es |
+| Field | Meaning |
 |---|---|
-| `nombre` | Nombre del negocio (cabecera, título, pie) |
-| `categoria` | «Panadería artesana», «Taller mecánico»… |
-| `lema` | Frase principal; es el titular grande. Sin lema, el titular es el nombre |
-| `descripcion` | Una o dos frases debajo del titular |
-| `servicios` | Lista de `{ "titulo", "texto", "precio" }` (texto y precio opcionales) |
-| `telefono`, `whatsapp`, `email` | Botones de contacto. WhatsApp necesita prefijo internacional (`+34…`) |
-| `direccion`, `mapa` | Dirección y enlace «Cómo llegar» |
-| `horario` | Lista de `{ "dias", "horas" }` |
-| `resenas` | Enlace para dejar una reseña (por ejemplo, el de Google) |
-| `web`, `redes` | Web y lista de `{ "nombre", "url" }` |
-| `colores` | `{ "fondo", "texto", "acento" }` en hexadecimal; avisa si el contraste baja de 4,5:1 (WCAG AA) |
-| `aviso` | Texto pequeño del pie (por ejemplo, «Demo ficticia») |
-| `idioma` | `es` por defecto |
+| `nombre`, `categoria` | Business name and type |
+| `lema`, `descripcion` | Headline and short description |
+| `servicios` | List of `{ "titulo", "texto", "precio" }` |
+| `telefono`, `whatsapp`, `email` | Contact buttons (WhatsApp needs the country code) |
+| `direccion`, `mapa`, `horario` | Address, map link and opening hours |
+| `resenas`, `web`, `redes` | Review link, website and social links |
+| `colores` | `fondo`, `texto`, `acento` in hex; warns below WCAG AA contrast |
+| `aviso`, `idioma` | Footer note and page language (default `es`) |
 
-Opciones: `--salida carpeta` (por defecto `landing`), `--json` (informe para scripts), `--forzar`. No sobrescribe un `index.html` que no haya creado esta herramienta salvo con `--forzar`.
+Options: `--salida folder`, `--json`, `--forzar`. It will not overwrite an `index.html` it did not create unless you pass `--forzar`.
 
-Códigos de salida: `0` generada, `1` el JSON tiene errores (no se escribe nada), `2` error de uso.
+## Limits
 
-## Límites
+- One page: no form, gallery or menu.
+- Only `http(s)` links, and all text is escaped.
+- It uses CSS `color-mix()` (browsers from 2023 on).
+- It does not verify phone numbers, addresses or links, and it does not host the page.
 
-- Una sola página, sin formulario, sin imágenes ni galería y sin carta/menú: para eso, edita el HTML generado.
-- Solo acepta enlaces `http(s)`; todo el texto se escapa, así que no admite HTML dentro de los campos.
-- Usa `color-mix()` de CSS: navegadores de 2023 en adelante (Chrome 111, Safari 16.2, Firefox 113). En navegadores más antiguos se pierden los fondos suaves de las tarjetas, no el contenido.
-- No comprueba que el teléfono, la dirección o los enlaces existan de verdad: revisa los datos con el negocio antes de publicar.
-- No aloja la página ni registra dominios.
+Exit code: 0 generated, 1 errors in the JSON, 2 usage error. Tests: `npm test`.
 
-## Privacidad
+## About
 
-Lee tu `negocio.json` y escribe un archivo; no usa la red (`npx` sí, para descargar la herramienta). La página generada no carga nada de terceros: ni fuentes, ni analítica, ni cookies.
+I built it with help from Claude. More of my work: **[m4k0y.github.io](https://m4k0y.github.io)**
 
-Tests: `npm test`. Licencia: MIT.
+MIT license.
