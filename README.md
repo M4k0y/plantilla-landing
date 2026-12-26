@@ -1,5 +1,7 @@
 # plantilla-landing
 
+[![Tests](https://github.com/M4k0y/plantilla-landing/actions/workflows/tests.yml/badge.svg)](https://github.com/M4k0y/plantilla-landing/actions/workflows/tests.yml)
+
 Turns a small JSON file into a landing page for a local business: one responsive, accessible `index.html` with no JavaScript and schema.org `LocalBusiness` data. No dependencies. Node 18 or later.
 
 *Field names and command output are in Spanish.*
